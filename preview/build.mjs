@@ -10,3 +10,4 @@ await build({
 });
 cpSync('preview/index.html', 'dist/index.html');
 writeFileSync('dist/styles.css', readFileSync('app/globals.css'));
+cpSync('public/cards', 'dist/cards', { recursive: true });

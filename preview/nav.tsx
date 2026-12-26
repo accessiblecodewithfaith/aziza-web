@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 export const PREVIEW = true;
+export const asset = (path: string) => path.replace(/^\//, '');
 // Hash routes: /track/AZ-2041 -> #track-AZ-2041. Query values are kept in memory.
 let query: Record<string, string> = {};
 export const toHash = (to: string) => { const [p, h] = to.split('#'); if (h) return '#' + h; const path = p.split('?')[0].replace(/^\//, '').replace(/\//g, '-'); return '#' + (path || 'home'); };

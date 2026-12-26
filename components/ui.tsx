@@ -1,5 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
+import { asset } from '@/lib/nav';
 import type { Status } from '@/lib/store';
 
 export const Logo = ({ w = 118 }: { w?: number }) => (
@@ -7,10 +8,19 @@ export const Logo = ({ w = 118 }: { w?: number }) => (
 );
 
 // To show a real photo, put it in /public/cards and add its path here, e.g. Apple: '/cards/apple.jpg'
-export const CARD_PHOTOS: Record<string, string> = {};
+export const CARD_PHOTOS: Record<string, string> = {
+  Apple: '/cards/apple.jpg',
+  Steam: '/cards/steam.jpg',
+  Amazon: '/cards/amazon.jpg',
+  'Google Play': '/cards/google-play.jpg',
+  'Razer Gold': '/cards/razer-gold.jpg',
+  Xbox: '/cards/xbox.jpg',
+  'Visa gift card': '/cards/visa.jpg',
+  Sephora: '/cards/sephora.jpg',
+};
 const TINT: Record<string, [string, string]> = { Apple: ['#e9ebee', '#0b1a12'], Steam: ['#22364a', '#fff'], Amazon: ['#ffb84d', '#0b1a12'], 'Google Play': ['#dff0ff', '#0b1a12'], 'Razer Gold': ['#15301c', '#fff'], Xbox: ['#2c7d34', '#fff'], 'Visa gift card': ['#2b3a8c', '#fff'], Sephora: ['#f4d9d3', '#0b1a12'] };
 export const CardFace = ({ name, size = 17, lift }: { name: string; size?: number; lift?: boolean }) => {
-  const [bg, fg] = TINT[name] ?? ['#dce5e1', '#0b1a12'], src = CARD_PHOTOS[name];
+  const [bg, fg] = TINT[name] ?? ['#dce5e1', '#0b1a12'], photo = CARD_PHOTOS[name], src = photo && asset(photo);
   return <span className={'face' + (lift ? ' lift' : '')} style={{ background: bg, color: fg, fontSize: size }}>{src ? <img src={src} alt={name + ' gift card'} /> : name}</span>;
 };
 
